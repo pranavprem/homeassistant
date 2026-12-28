@@ -9,8 +9,9 @@ services:
       - TZ=${TZ:-America/Los_Angeles}
     volumes:
       - ${HA_CONFIG_PATH}:/config
-      # Sibling of /config, not inside it, so media stays out of HA's own backups.
-      - ${HA_CONFIG_PATH}/../homeassistant-media:/media
+      # Not derived from HA_CONFIG_PATH: the config folder is a symlink to another
+      # disk on the NAS, so ../.. from it could resolve to the wrong volume.
+      - ${MEDIA_ROOT:-/volume1/media}/homeassistant:/media
       # Keep the full HA config as the persistent host bind. Repo-owned package
       # files are mounted below as Compose configs instead of raw relative bind
       # mounts, because Portainer Git stacks can otherwise hand Docker a host

@@ -281,7 +281,6 @@ set_env GROCY_VERIFY_SSL "false" "$ENV_FILE"
 mkdir -p \
   "$HA_CONFIG_PATH_VALUE" \
   "$HA_CONFIG_PATH_VALUE/packages" \
-  "$HA_CONFIG_PATH_VALUE/../homeassistant-media" \
   "$HA_CONFIG_PATH_VALUE/../grocy" \
   "$HA_CONFIG_PATH_VALUE/../mosquitto/config" \
   "$HA_CONFIG_PATH_VALUE/../mosquitto/data" \
