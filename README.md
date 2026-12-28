@@ -52,6 +52,7 @@ The bootstrap flow now:
 
 2. Configure `.env`:
    - `HA_CONFIG_PATH` — path to HA config directory on NAS
+   - `HA_MEDIA_PATH` — path to HA media directory on NAS (mounted at `/media`); keep it outside `HA_CONFIG_PATH`
    - `TZ`, `PUID`, `PGID` — shared container settings
    - `HOMEASSISTANT_PORT` — Home Assistant host port (default `8123`)
    - `PROXY_SUBNET` — stable Docker subnet for the `proxy` network (default `172.31.240.0/24`)
@@ -99,6 +100,7 @@ Run these on the NAS from the repo root.
 3. Edit `.env` and set at minimum:
    ```dotenv
    HA_CONFIG_PATH=/volume1/media/config/homeassistant-config
+   HA_MEDIA_PATH=/volume1/media/homeassistant-media
    TZ=America/Los_Angeles
    PUID=1000
    PGID=1000

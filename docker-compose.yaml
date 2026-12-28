@@ -9,6 +9,9 @@ services:
       - TZ=${TZ:-America/Los_Angeles}
     volumes:
       - ${HA_CONFIG_PATH}:/config
+      # Without a host bind, /media is lost whenever the container is recreated.
+      # Kept outside /config so timelapses and recordings stay out of HA backups.
+      - ${HA_MEDIA_PATH:?HA_MEDIA_PATH is required}:/media
       # Keep the full HA config as the persistent host bind. Repo-owned package
       # files are mounted below as Compose configs instead of raw relative bind
       # mounts, because Portainer Git stacks can otherwise hand Docker a host
@@ -232,7 +235,7 @@ configs:
   kasa_bridge_package:
     file: ./packages/kasa_bridge.yaml
 
-# No named volumes — config path set via HA_CONFIG_PATH in .env
+# No named volumes — host paths set via HA_CONFIG_PATH and HA_MEDIA_PATH in .env
 # Cloudflare tunnel route examples:
 # - home.pranavprem.com → http://homeassistant:8123
 # - grocy.pranavprem.com → http://grocy:80

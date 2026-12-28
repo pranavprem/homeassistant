@@ -221,6 +221,7 @@ CURRENT_GID="$(id -g 2>/dev/null || printf '1000')"
 CURRENT_TZ="$(autodetect_tz)"
 
 DEFAULT_HA_CONFIG_PATH="$(get_env HA_CONFIG_PATH "$ENV_FILE")"
+HA_MEDIA_PATH_VALUE="$(get_env HA_MEDIA_PATH "$ENV_FILE")"
 DEFAULT_PUID="$(get_env PUID "$ENV_FILE")"
 DEFAULT_PGID="$(get_env PGID "$ENV_FILE")"
 DEFAULT_TZ="$(get_env TZ "$ENV_FILE")"
@@ -231,6 +232,7 @@ DEFAULT_KEY="$(get_env GROCY_API_KEY "$ENV_FILE")"
 DEFAULT_CLOUDFLARE_TOKEN="$(get_env CLOUDFLARED_TOKEN "$ENV_FILE")"
 
 DEFAULT_HA_CONFIG_PATH="${DEFAULT_HA_CONFIG_PATH:-/volume1/media/config/homeassistant-config}"
+HA_MEDIA_PATH_VALUE="${HA_MEDIA_PATH_VALUE:-/volume1/media/homeassistant-media}"
 DEFAULT_PUID="${DEFAULT_PUID:-$CURRENT_UID}"
 DEFAULT_PGID="${DEFAULT_PGID:-$CURRENT_GID}"
 DEFAULT_TZ="${DEFAULT_TZ:-$CURRENT_TZ}"
@@ -265,6 +267,7 @@ GROCY_PORT_VALUE="$(prompt HB_BOOTSTRAP_GROCY_PORT "Grocy host port" "$DEFAULT_G
 HOMEBUTLER_PORT_VALUE="$(prompt HB_BOOTSTRAP_HOMEBUTLER_PORT "HomeButler local port" "$DEFAULT_HOMEBUTLER_PORT")"
 
 set_env HA_CONFIG_PATH "$HA_CONFIG_PATH_VALUE" "$ENV_FILE"
+set_env HA_MEDIA_PATH "$HA_MEDIA_PATH_VALUE" "$ENV_FILE"
 set_env TZ "$TZ_VALUE" "$ENV_FILE"
 set_env PUID "$PUID" "$ENV_FILE"
 set_env PGID "$PGID" "$ENV_FILE"
@@ -281,6 +284,7 @@ set_env GROCY_VERIFY_SSL "false" "$ENV_FILE"
 mkdir -p \
   "$HA_CONFIG_PATH_VALUE" \
   "$HA_CONFIG_PATH_VALUE/packages" \
+  "$HA_MEDIA_PATH_VALUE" \
   "$HA_CONFIG_PATH_VALUE/../grocy" \
   "$HA_CONFIG_PATH_VALUE/../mosquitto/config" \
   "$HA_CONFIG_PATH_VALUE/../mosquitto/data" \
